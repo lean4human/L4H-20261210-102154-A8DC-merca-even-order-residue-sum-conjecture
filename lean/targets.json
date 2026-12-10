@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102154-A8DC-merca-even-order-residue-sum-conjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ and $m$ be positive integers with $\\gcd(a,m)=\\gcd(a-1,m)=1$. Let $d=\\operatorname{ord}_m(a)$ be the least positive integer with $a^d\\equiv 1\\pmod m$. If $d$ is even, does the following identity hold for every such pair $(a,m)$?\n\n$$\n\\sum_{i=1}^{d}\\bigl(a^i\\bmod m\\bigr)=\\frac{md}{2}.\n$$\n\nHere $a^i\\bmod m$ denotes the least nonnegative residue of $a^i$ modulo $m$.",
+          "title": "Merca’s Conjecture 1 on residue sums at even multiplicative order",
+          "value": "The conjecture asks whether the average of the least nonnegative residues over one multiplicative period is half the modulus. This average enters the paper’s formulas for sums of floors of powers through equation (31)."
+        },
+        "zh": {
+          "statement": "设 $a$ 和 $m$ 为正整数，且 $\\gcd(a,m)=\\gcd(a-1,m)=1$。令 $d=\\operatorname{ord}_m(a)$ 为使 $a^d\\equiv 1\\pmod m$ 成立的最小正整数。若 $d$ 为偶数，下面的等式是否对每一组这样的 $(a,m)$ 都成立？\n\n$$\n\\sum_{i=1}^{d}\\bigl(a^i\\bmod m\\bigr)=\\frac{md}{2}.\n$$\n\n这里 $a^i\\bmod m$ 表示 $a^i$ 模 $m$ 的最小非负余数。",
+          "title": "Merca 猜想 1（乘法阶为偶数时的余数和）",
+          "value": "猜想询问在一个完整乘法周期内，最小非负余数的平均值是否等于模数的一半。原论文通过式 (31) 将这个平均值用于幂的下取整求和公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mircea Merca"
+        ],
+        "locator": "§4, “Observations and conjectures,” p. 23, Conjecture 1 and equation (39).",
+        "path": "README.md",
+        "prior_credit": "Mircea Merca posed Conjecture 1 in the 2011 paper. The cited TrureTuring declaration refutes the full conjecture at $(a,m)=(2,15)$.",
+        "revision": "777ec4936a30a969719afda4aa339d31d0aebb40",
+        "sha256": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9"
+      },
+      "state": "preparing",
+      "target_digest": "79140576d556a11d42dd6e52df2de50d4978375337be7c4a271607dcf08d2b35"
+    }
+  }
 }
