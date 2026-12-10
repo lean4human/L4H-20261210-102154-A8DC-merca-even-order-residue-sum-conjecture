@@ -24,6 +24,30 @@
           "value": "猜想询问在一个完整乘法周期内，最小非负余数的平均值是否等于模数的一半。原论文通过式 (31) 将这个平均值用于幂的下取整求和公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The modulus zero and base zero are excluded by positivity. For m=1 the order is one and the even-order premise fails. For a=1, coprimality of a−1 with m forces m=1, also excluded by the even-order premise. Under positive a the subtraction a−1 is exact even at a=1.",
+        "correspondence": {
+          "conclusion": "The sum ranges from exponent one through the entire order inclusively and uses natural powers reduced modulo m. Twice this sum equals m times the order, the exact doubled version of the printed equality.",
+          "correspondence": "The frozen English README matches the decoded publication statement and assumptions byte for byte. The Chinese publication fields carry the same definitions, universal quantification, and equality. The frozen Lean target contains each condition and the stated sum without additional restrictions.",
+          "definitions": "Printed page 2 defines the residue by subtracting the modulus times the floor of the quotient. Section 3.2, page 17 defines multiplicative order as the smallest positive exponent giving congruence to one. Under the stated hypotheses these correspond to Nat.mod and orderOf in ZMod m.",
+          "hypotheses": "The five implications in the fixed target precisely require positivity of a and m, Nat.Coprime a m, Nat.Coprime (a - 1) m, and Even (orderOf (a : ZMod m)).",
+          "reviewer": "site-review-ji_urR12TMmFsDTADt2tmzo5GLI-KtlLUgXPeRK7XcU",
+          "scope": "The target is the full Conjecture 1 of the 2011 journal article, originally an open conjecture. Conjecture 2 on the lifted residues with prime modulus and Conjecture 3 on Fibonacci winding numbers are separate propositions.",
+          "source_statement": "Merca, Inequalities and Identities Involving Sums of Integer Functions, Section 4, printed page 23, Conjecture 1 following equation (39). It universally asserts the stated residue sum for positive relatively prime a,m, with a−1 relatively prime to m and even multiplicative order."
+        },
+        "dependencies": "The target imports only Mathlib.GroupTheory.OrderOfElement and defines its own sum. Mathlib orderOf, ZMod, Nat.Coprime, Nat.mod, parity and the inclusive finite interval supply the required elementary concepts. The separately prepared disproof references the pinned TrureTuring certificate.",
+        "domains": "The mathematical and Lean domains are positive natural integers a and m. Integers outside the positive domain are excluded by explicit implications. The given coprimality of a and m makes its residue a unit, so finite multiplicative order agrees with the paper.",
+        "evidence": {
+          "audit_sha256": "565732802efcf1a3523bfbcc42e312a989d0502df37aba903f3f98a2590a94d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55a5f819049c384f2de05028d2ddf7a66da5f1940ca1ddeab4233c5663d8253e"
+        },
+        "nonvacuity": "The fixed upstream record includes the admissible pair a=2,m=15 of order four with residue sum fifteen, and the positive control a=3,m=7 of order six with residue sum twenty-one. These supply concrete qualifying pairs for the complete hypotheses.",
+        "preparer": "site-publication-777ec4936a30a969719afda4aa339d31d0aebb40",
+        "reviewer": "site-review-ji_urR12TMmFsDTADt2tmzo5GLI-KtlLUgXPeRK7XcU",
+        "source_sha256": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9",
+        "target_digest": "79140576d556a11d42dd6e52df2de50d4978375337be7c4a271607dcf08d2b35"
+      },
       "source": {
         "authors": [
           "Mircea Merca"
@@ -34,7 +58,7 @@
         "revision": "777ec4936a30a969719afda4aa339d31d0aebb40",
         "sha256": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79140576d556a11d42dd6e52df2de50d4978375337be7c4a271607dcf08d2b35"
     }
   }

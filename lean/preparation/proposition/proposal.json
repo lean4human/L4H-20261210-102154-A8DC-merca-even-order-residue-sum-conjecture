@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ and $m$ be positive integers with $\\gcd(a,m)=\\gcd(a-1,m)=1$.",
+      "id": "positive-domain-and-coprimalities",
+      "lean_fragment": "∀ a m : ℕ, 0 < a → 0 < m → Nat.Coprime a m → Nat.Coprime (a - 1) m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d=\\operatorname{ord}_m(a)$ be the least positive integer with $a^d\\equiv 1\\pmod m$.",
+      "id": "order-definition",
+      "lean_fragment": "orderOf (a : ZMod m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $d$ is even, does the following identity hold for every such pair $(a,m)$?",
+      "id": "even-order-universal-condition",
+      "lean_fragment": "Even (orderOf (a : ZMod m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $a^i\\bmod m$ denotes the least nonnegative residue of $a^i$ modulo $m$.",
+      "id": "least-nonnegative-residue",
+      "lean_fragment": "a ^ i % m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^{d}\\bigl(a^i\\bmod m\\bigr)",
+      "id": "inclusive-period-sum",
+      "lean_fragment": "∑ i ∈ Finset.Icc 1 (orderOf (a : ZMod m)), a ^ i % m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^{d}\\bigl(a^i\\bmod m\\bigr)=\\frac{md}{2}.",
+      "id": "conjectured-equality",
+      "lean_fragment": "2 * mercaEvenOrderResidueSum m a = m * orderOf (a : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-777ec4936a30a969719afda4aa339d31d0aebb40",
+  "reading": {
+    "en": {
+      "contribution": "The fixed natural-number proposition represents the complete universal equality in Conjecture 1. Doubling both sides expresses the printed half-product exactly. A proof or a refutation must address that same proposition.",
+      "credit": "Mircea Merca proposed Conjecture 1 in Journal of Integer Sequences 14 (2011), Article 11.9.1, page 23. The TrureTuring contributors supplied the later fixed formal refutation at (a,m) = (2,15), revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Section 4 uses the arithmetic mean of residues of powers over a multiplicative period to obtain the floor-function mean from equation (31) on page 18. Conjecture 1 predicts that the mean is half the modulus under both coprimality assumptions and even order.",
+      "statement": "Let $a$ and $m$ be positive integers with $\\gcd(a,m)=\\gcd(a-1,m)=1$. Let $d=\\operatorname{ord}_m(a)$ be the least positive integer with $a^d\\equiv 1\\pmod m$. If $d$ is even, does the following identity hold for every such pair $(a,m)$?\n\n$$\n\\sum_{i=1}^{d}\\bigl(a^i\\bmod m\\bigr)=\\frac{md}{2}.\n$$\n\nHere $a^i\\bmod m$ denotes the least nonnegative residue of $a^i$ modulo $m$.",
+      "title": "Merca’s Conjecture 1 on residue sums at even multiplicative order"
+    },
+    "zh": {
+      "contribution": "固定的自然数命题完整保留猜想1的全称量词及所有条件，通过两边乘2表达原式中的半积，保留对该同一命题给出证明或否证的义务。",
+      "credit": "Mircea Merca 于2011年在 Journal of Integer Sequences 第14卷文章11.9.1第23页提出猜想1。TrureTuring 团队在固定提交1161e97e2525bf5f234321685d4420c8c52f30a4给出该猜想的完整形式化否证，反例为(a,m)=(2,15)。",
+      "motivation": "原论文第4节通过式(39)的一个完整乘法周期内的余数和，研究第18页式(31)中的下取整函数算术平均。猜想1预言满足两项互素条件且乘法阶为偶数时，平均余数等于模数的一半。",
+      "statement": "设 $a$ 和 $m$ 为正整数，且 $\\gcd(a,m)=\\gcd(a-1,m)=1$。令 $d=\\operatorname{ord}_m(a)$ 为使 $a^d\\equiv 1\\pmod m$ 成立的最小正整数。若 $d$ 为偶数，下面的等式是否对每一组这样的 $(a,m)$ 都成立？\n\n$$\n\\sum_{i=1}^{d}\\bigl(a^i\\bmod m\\bigr)=\\frac{md}{2}.\n$$\n\n这里 $a^i\\bmod m$ 表示 $a^i$ 模 $m$ 的最小非负余数。",
+      "title": "Merca 猜想 1（乘法阶为偶数时的余数和）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102154-A8DC-merca-even-order-residue-sum-conjecture",
+  "review_scope": {
+    "boundary_cases": "The modulus zero and base zero are excluded by positivity. For m=1 the order is one and the even-order premise fails. For a=1, coprimality of a−1 with m forces m=1, also excluded by the even-order premise. Under positive a the subtraction a−1 is exact even at a=1.",
+    "correspondence": {
+      "conclusion": "The sum ranges from exponent one through the entire order inclusively and uses natural powers reduced modulo m. Twice this sum equals m times the order, the exact doubled version of the printed equality.",
+      "correspondence": "The frozen English README matches the decoded publication statement and assumptions byte for byte. The Chinese publication fields carry the same definitions, universal quantification, and equality. The frozen Lean target contains each condition and the stated sum without additional restrictions.",
+      "definitions": "Printed page 2 defines the residue by subtracting the modulus times the floor of the quotient. Section 3.2, page 17 defines multiplicative order as the smallest positive exponent giving congruence to one. Under the stated hypotheses these correspond to Nat.mod and orderOf in ZMod m.",
+      "hypotheses": "The five implications in the fixed target precisely require positivity of a and m, Nat.Coprime a m, Nat.Coprime (a - 1) m, and Even (orderOf (a : ZMod m)).",
+      "reviewer": "site-review-ji_urR12TMmFsDTADt2tmzo5GLI-KtlLUgXPeRK7XcU",
+      "scope": "The target is the full Conjecture 1 of the 2011 journal article, originally an open conjecture. Conjecture 2 on the lifted residues with prime modulus and Conjecture 3 on Fibonacci winding numbers are separate propositions.",
+      "source_statement": "Merca, Inequalities and Identities Involving Sums of Integer Functions, Section 4, printed page 23, Conjecture 1 following equation (39). It universally asserts the stated residue sum for positive relatively prime a,m, with a−1 relatively prime to m and even multiplicative order."
+    },
+    "dependencies": "The target imports only Mathlib.GroupTheory.OrderOfElement and defines its own sum. Mathlib orderOf, ZMod, Nat.Coprime, Nat.mod, parity and the inclusive finite interval supply the required elementary concepts. The separately prepared disproof references the pinned TrureTuring certificate.",
+    "domains": "The mathematical and Lean domains are positive natural integers a and m. Integers outside the positive domain are excluded by explicit implications. The given coprimality of a and m makes its residue a unit, so finite multiplicative order agrees with the paper.",
+    "nonvacuity": "The fixed upstream record includes the admissible pair a=2,m=15 of order four with residue sum fifteen, and the positive control a=3,m=7 of order six with residue sum twenty-one. These supply concrete qualifying pairs for the complete hypotheses.",
+    "preparer": "site-publication-777ec4936a30a969719afda4aa339d31d0aebb40",
+    "reviewer": "site-review-ji_urR12TMmFsDTADt2tmzo5GLI-KtlLUgXPeRK7XcU",
+    "source_sha256": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9",
+    "target_digest": "79140576d556a11d42dd6e52df2de50d4978375337be7c4a271607dcf08d2b35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mircea Merca"
+    ],
+    "locator": "§4, “Observations and conjectures,” p. 23, Conjecture 1 and equation (39).",
+    "path": "README.md",
+    "prior_credit": "Mircea Merca posed Conjecture 1 in the 2011 paper. The cited TrureTuring declaration refutes the full conjecture at $(a,m)=(2,15)$.",
+    "revision": "777ec4936a30a969719afda4aa339d31d0aebb40",
+    "sha256": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9"
+  },
+  "source_digest": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9",
+  "sources": {
+    "README.md": {
+      "sha256": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.OrderOfElement\n\n/-- The sum of the least nonnegative residues over one multiplicative period. -/\nnoncomputable def mercaEvenOrderResidueSum (m a : ℕ) : ℕ :=\n  ∑ i ∈ Finset.Icc 1 (orderOf (a : ZMod m)), a ^ i % m\n\n/-- Merca's Conjecture 1, with both sides doubled to use natural numbers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a m : ℕ, 0 < a → 0 < m → Nat.Coprime a m → Nat.Coprime (a - 1) m →\n    Even (orderOf (a : ZMod m)) →\n      2 * mercaEvenOrderResidueSum m a = m * orderOf (a : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "79140576d556a11d42dd6e52df2de50d4978375337be7c4a271607dcf08d2b35"
+  },
+  "target_id": "proposition"
+}
