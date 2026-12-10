@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity rules out a=0 and m=0, and natural subtraction a−1 agrees with the ordinary integer difference when a is positive.",
+      "clause": "positive-domain-and-coprimalities",
+      "conclusion": "Every such pair with even order is subject to the equality stated in Conjecture 1, without a primality restriction on m.",
+      "definitions": "Natural coprimality means greatest common divisor one, as the two relative-primality conditions in the source.",
+      "dependencies": "The domain and coprimality conditions use the natural number type and Nat.Coprime from the target’s sole Mathlib import.",
+      "hypotheses": "Both 0 < a and 0 < m and both coprimalities are explicit implications of the same universally quantified expression.",
+      "nonvacuity": "The pinned certificate records the admissible pair a=2,m=15 satisfying both positive-domain and coprimality conditions.",
+      "quantifiers": "The universal quantifier covers every a and m in the natural numbers with the two positive-domain implications.",
+      "scope_and_credit": "These are precisely the conditions printed in Merca’s Conjecture 1 on page 23, including the second coprimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the residue ring is trivial and the order of its identity is one. The parity hypothesis excludes this case.",
+      "clause": "order-definition",
+      "conclusion": "The same orderOf expression sets the finite sum upper endpoint, the parity condition, and the multiplicative factor on the right-hand side.",
+      "definitions": "The paper defines order as the least positive exponent yielding one modulo m. Coprimality of a and m gives a unit of the finite ring ZMod m, so orderOf represents that least exponent.",
+      "dependencies": "Mathlib.GroupTheory.OrderOfElement supplies orderOf, used in the finite multiplicative monoid ZMod m. The target adds no new definition of order.",
+      "hypotheses": "The conditions m>0 and gcd(a,m)=1 ensure this exponent exists, retaining the paper’s positive-modulus and coprimality domain.",
+      "nonvacuity": "The existing upstream result records orderOf (2 : ZMod 15) = 4 and its positive control records order six for (3,7).",
+      "quantifiers": "For each universally quantified admissible pair, the symbol d is determined by a and m and is not an independently chosen exponent.",
+      "scope_and_credit": "This order definition follows Merca’s Section 3.2 on printed page 17 and is exactly the order in Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order of one is odd and fails the hypothesis. Although zero is even, a coprime residue at positive modulus has positive order.",
+      "clause": "even-order-universal-condition",
+      "conclusion": "The equality is the consequent of the even-order condition, so the formal proposition retains the original direction of implication.",
+      "definitions": "Even on the natural orderOf value expresses divisibility by two, exactly the parity condition in the conjecture.",
+      "dependencies": "Mathlib’s Even predicate and orderOf operate on the same natural-number order as in the upper endpoint of the sum.",
+      "hypotheses": "The final implication preserves evenness together with the positivity and both coprimality assumptions in the preceding implications.",
+      "nonvacuity": "The upstream theorem records order four at a=2,m=15 and establishes the complete parity premise for that pair.",
+      "quantifiers": "For every positive pair satisfying both coprimalities the proposition requires the equality whenever its multiplicative order is even.",
+      "scope_and_credit": "The page 23 Conjecture 1 requires even order. The prime-modulus condition appearing in Conjecture 2 is outside this claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero residues are permitted by the definition. For m=1 each remainder is zero, with the even-order premise excluding that modulus.",
+      "clause": "least-nonnegative-residue",
+      "conclusion": "The exact summand a ^ i % m retains the remainder as a natural integer before summation, rather than adding classes in ZMod m.",
+      "definitions": "With positive modulus, Nat.mod produces the representative between zero and m−1, equivalent to the page 2 floor-based residue definition.",
+      "dependencies": "Natural exponentiation and natural remainder are used in the sum body from the imported Mathlib environment.",
+      "hypotheses": "The positivity of m ensures the intended nonnegative remainder convention and the natural a gives ordinary nonnegative powers.",
+      "nonvacuity": "The fixed problem archive lists the period residues 2,4,8,1 at a=2,m=15. The upstream Lean certificate records their sum as fifteen.",
+      "quantifiers": "For each admissible pair and each natural exponent in the period, the summand uses that power of a reduced modulo the same m.",
+      "scope_and_credit": "The remainder convention is defined in Merca’s page 2 introduction and used by equation (39) and Conjecture 1 on page 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint i=d is included while i=0 is excluded. The coprimality domain prevents an order of zero caused by a missing period.",
+      "clause": "inclusive-period-sum",
+      "conclusion": "The defined mercaEvenOrderResidueSum m a equals the printed sum of a to the i-th power reduced modulo m.",
+      "definitions": "Finset.Icc 1 d is the closed natural-number interval containing both endpoints one and d, matching the printed summation bounds.",
+      "dependencies": "Finset.Icc and finite natural-number summation implement the interval and exact sum using only the target’s Mathlib import.",
+      "hypotheses": "The sum uses the order of a coprime residue at positive modulus, so the intended interval has positive upper endpoint.",
+      "nonvacuity": "At the recorded witness the inclusive interval is one through four and the upstream residueSum 15 2 is fifteen.",
+      "quantifiers": "The same quantified a,m determine d and every summation index i from one through d, with each index contributing exactly once.",
+      "scope_and_credit": "The same complete interval is printed in equation (39) and in Conjecture 1, with no restriction to prime moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Doubling preserves equality without division truncation. Order one is excluded by the hypotheses, and no special case of a composite modulus is omitted.",
+      "clause": "conjectured-equality",
+      "conclusion": "The target asserts the positive equality in the conjecture. The separately submitted wishpool_disproof would establish its negation by the pinned upstream result.",
+      "definitions": "Writing S for the defined natural residue sum and d for the order, the Lean equation is 2*S=m*d. Under Even d the printed m*d/2 is integral, giving exact equivalence.",
+      "dependencies": "The fixed target and upstream claim have identical bodies after matching the names of their identically defined sums. The Solution.lean change command targets precisely the upstream negation.",
+      "hypotheses": "The doubled equality retains positivity, both coprimalities and even order. Evenness ensures the half-product has the intended integer value.",
+      "nonvacuity": "The existing upstream theorem refutes the claim at (2,15), where its recorded sum is 15 and its right-hand half-product is 30.",
+      "quantifiers": "The consequent is an equality for every a,m satisfying the entire stated premise, so its negation is sufficient to refute the universal conjecture.",
+      "scope_and_credit": "Merca is credited for the original 2011 conjecture. The TrureTuring contributors are credited for the separate fixed formal refutation, with CI still to verify its reuse.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55a5f819049c384f2de05028d2ddf7a66da5f1940ca1ddeab4233c5663d8253e",
+  "repository": "lean4human/L4H-20261210-102154-A8DC-merca-even-order-residue-sum-conjecture",
+  "reviewer_operation": "site-review-ji_urR12TMmFsDTADt2tmzo5GLI-KtlLUgXPeRK7XcU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README reproduces every essential condition and the full equality of Merca’s Conjecture 1 on printed page 23. Its definitions have direct source support on printed pages 2 and 17. The six anchored clauses account for the domain, both coprimalities, least positive multiplicative order, evenness, least nonnegative residue, inclusive sum and doubled equality. Both decoded language versions carry these same conditions and direction. The immediately subsequent Conjecture 2 on page 23 and Conjecture 3 on page 24 concern different sums and are separately locatable. The TrureTuring result addresses the full Conjecture 1 with the identical formal claim.",
+  "source_digest": "f21117133227598a1d63821b6ec4581a042bb75a8f79a16fae93668f08d9dcc9",
+  "target_id": "proposition"
+}
